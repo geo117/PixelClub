@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="es-CO" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PixelClub | Juega más sin consola</title>
+  <meta name="description"
+    content="Videojuegos en la nube por $25.000 al mes. Juega desde tu celular, computador o televisor, sin consola y sin descargas. Prueba piloto sin cobros.">
+  <meta name="theme-color" content="#0F0B1F">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:title" content="PixelClub | Juega más sin consola">
+  <meta property="og:description"
+    content="Todo por $25.000 al mes. Sin consola, sin descargas. Prueba piloto: no se realiza ningún cobro.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Orbitron:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* =========================================================
+   PixelClub — tokens
+   ========================================================= */
+    :root {
+      --bg: #0F0B1F;
+      --bg-deep: #0A0717;
+      --card: #1C1535;
+      --card-2: #241A45;
+      --field: #150F2B;
+      --primary: #7C3AED;
+      --accent: #22D3EE;
+      --cta: #FACC15;
+      --ink-on-cta: #1A1405;
+      --text: #F8FAFC;
+      --text-2: #BFB2DE;
+      --text-3: #8E82B4;
+      --line: rgba(167, 139, 250, .20);
+      --line-2: rgba(167, 139, 250, .36);
+      --danger: #FB7185;
+      --danger-text: #FDA4AF;
+
+      --r-sm: 10px;
+      --r: 14px;
+      --r-lg: 20px;
+      --maxw: 1160px;
+      --gutter: 1.25rem;
+      --ease: cubic-bezier(.16, 1, .3, 1);
+      --nav-h: 60px;
+
+      --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+      --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* =========================================================
+   Reset / base
+   ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box
+    }
+
+    * {
+      margin: 0
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: calc(var(--nav-h) + 18px);
+      background: var(--bg);
+    }
+
+    @media (prefers-reduced-motion:no-preference) {
+      html {
+        scroll-behavior: smooth
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img,
+    svg {
+      display: block;
+      max-width: 100%
+    }
+
+    img {
+      height: auto
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -.02em;
+      text-wrap: balance
+    }
+
+    p {
+      text-wrap: pretty
+    }
+
+    ol,
+    ul {
+      list-style: none;
+      padding: 0
+    }
+
+    strong {
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    ::selection {
+      background: rgba(34, 211, 238, .30);
+      color: #fff
+    }
+
+    html {
+      scrollbar-color: var(--primary) var(--bg-deep);
+      scrollbar-width: thin
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep)
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 99px;
+      border: 2px solid var(--bg-deep)
+    }
+
+    :where(a, button, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, .18);
+    }
+
+    .skip {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 99;
+      background: var(--cta);
+      color: var(--ink-on-cta);
+      padding: .75rem 1.1rem;
+      border-radius: 0 0 var(--r-sm) 0;
+      font-weight: 600;
+    }
+
+    .skip:focus {
+      left: 0;
+      top: 0
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* =========================================================
+   Layout primitives
+   ========================================================= */
+    .wrap {
+      width: 100%;
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .sec {
+      padding-block: clamp(3.5rem, 7vw, 7rem);
+      position: relative
+    }
+
+    .sec--tight {
+      padding-block: clamp(2.5rem, 4.5vw, 4rem)
+    }
+
+    /* section header: heading + hairline that runs to the edge */
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      margin-bottom: clamp(1.6rem, 3vw, 2.6rem)
+    }
+
+    .sec-head h2 {
+      font-size: clamp(1.5rem, 1rem + 2.1vw, 2.3rem);
+      letter-spacing: -.03em;
+      flex: 0 1 auto;
+      max-width: 22ch;
+    }
+
+    .rule {
+      display: none;
+      flex: 1 1 auto;
+      align-items: center;
+      gap: .65rem;
+      min-width: 2.5rem
+    }
+
+    .rule::before {
+      content: "";
+      flex: 1 1 auto;
+      height: 1px;
+      background: linear-gradient(90deg, var(--line-2), rgba(167, 139, 250, .04));
+    }
+
+    .pix {
+      width: 18px;
+      height: 18px;
+      fill: var(--accent);
+      opacity: .7;
+      flex: 0 0 auto
+    }
+
+    .pix--sm {
+      width: 14px;
+      height: 14px
+    }
+
+    .pix--lg {
+      width: 26px;
+      height: 26px
+    }
+
+    .sec-sub {
+      color: var(--text-2);
+      max-width: 56ch;
+      font-size: 1rem;
+      margin-top: -1rem;
+      margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
+    }
+
+    /* =========================================================
+   Buttons
+   ========================================================= */
+    .btn {
+      --btn-bg: transparent;
+      --btn-fg: var(--text);
+      --btn-bd: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .55rem;
+      min-height: 52px;
+      padding: .9rem 1.5rem;
+      border: 1px solid var(--btn-bd);
+      border-radius: 12px;
+      background: var(--btn-bg);
+      color: var(--btn-fg);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -.005em;
+      line-height: 1.3;
+      cursor: pointer;
+      transition: background-color .2s var(--ease), border-color .2s var(--ease),
+        transform .18s var(--ease), box-shadow .25s var(--ease), color .2s var(--ease);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      flex: 0 0 auto
+    }
+
+    .btn--cta {
+      --btn-bg: var(--cta);
+      --btn-fg: var(--ink-on-cta);
+      box-shadow: 0 10px 22px -14px rgba(6, 3, 16, .85);
+    }
+
+    .btn--cta:hover {
+      --btn-bg: #FFD84D;
+      transform: translateY(-1px);
+      box-shadow: 0 16px 28px -14px rgba(6, 3, 16, .9);
+    }
+
+    .btn--cta:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 14px -10px rgba(6, 3, 16, .9)
+    }
+
+    .btn--ghost {
+      --btn-bg: rgba(124, 58, 237, .10);
+      --btn-bd: var(--line-2);
+      color: var(--text);
+    }
+
+    .btn--ghost:hover {
+      --btn-bg: rgba(124, 58, 237, .22);
+      --btn-bd: var(--accent)
+    }
+
+    .btn--sm {
+      min-height: 44px;
+      padding: .55rem 1rem;
+      font-size: .9375rem;
+      border-radius: 10px
+    }
+
+    .btn--block {
+      width: 100%
+    }
+
+    .link {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+      text-decoration-color: rgba(34, 211, 238, .45);
+      transition: text-decoration-color .2s var(--ease), color .2s var(--ease);
+      cursor: pointer;
+    }
+
+    .link:hover {
+      text-decoration-color: var(--accent);
+      color: #67E8F9
+    }
+
+    /* =========================================================
+   Nav
+   ========================================================= */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 11, 31, .86);
+      -webkit-backdrop-filter: blur(14px) saturate(1.2);
+      backdrop-filter: blur(14px) saturate(1.2);
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s var(--ease), background-color .3s var(--ease);
+    }
+
+    .nav.is-stuck {
+      border-bottom-color: var(--line);
+      background: rgba(15, 11, 31, .94)
+    }
+
+    .nav__bar {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      min-height: var(--nav-h);
+      max-width: var(--maxw);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -.03em;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      margin-right: auto;
+      padding-block: .35rem;
+    }
+
+    .logo__dot {
+      width: 9px;
+      height: 9px;
+      background: var(--accent);
+      border-radius: 2px;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .14);
+    }
+
+    .logo b {
+      font-weight: 800;
+      color: var(--accent)
+    }
+
+    .nav__panel {
+      display: none;
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: var(--nav-h);
+      height: calc(100vh - var(--nav-h));
+      height: calc(100dvh - var(--nav-h));
+      background: var(--bg-deep);
+      border-top: 1px solid var(--line);
+      padding: .75rem var(--gutter) 2.5rem;
+      flex-direction: column;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .nav.is-open {
+      background: var(--bg-deep);
+      border-bottom-color: var(--line)
+    }
+
+    .nav.is-open .nav__panel {
+      display: flex
+    }
+
+    .nav__panel a {
+      padding: 1.05rem .1rem;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(167, 139, 250, .14);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      letter-spacing: -.01em;
+      color: var(--text);
+      transition: color .18s var(--ease);
+    }
+
+    .nav__panel a:last-child {
+      border-bottom: 0
+    }
+
+    .nav__panel a:hover {
+      color: var(--text)
+    }
+
+    .nav__panel-foot {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(167, 139, 250, .14);
+    }
+
+    .nav__panel-foot p {
+      font-size: .9375rem;
+      line-height: 1.5;
+      color: var(--text-2)
+    }
+
+    .nav__panel-foot b {
+      color: var(--accent);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums
+    }
+
+    .nav__panel-foot span {
+      display: block;
+      margin-top: .35rem;
+      font-size: .8125rem;
+      color: var(--text-3)
+    }
+
+    .nav__toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: transparent;
+      border: 1px solid var(--line-2);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color .2s var(--ease), background-color .2s var(--ease);
+    }
+
+    .nav__toggle:hover {
+      border-color: var(--accent);
+      background: rgba(124, 58, 237, .16)
+    }
+
+    .nav__toggle svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--text);
+      stroke-width: 1.8;
+      fill: none
+    }
+
+    .nav__toggle .ico-close {
+      display: none
+    }
+
+    .nav.is-open .nav__toggle .ico-open {
+      display: none
+    }
+
+    .nav.is-open .nav__toggle .ico-close {
+      display: block
+    }
+
+    @media (min-width:880px) {
+      :root {
+        --nav-h: 74px
+      }
+
+      .nav__panel-foot {
+        display: none
+      }
+
+      .nav__toggle {
+        display: none
+      }
+
+      .nav__panel {
+        display: flex;
+        position: static;
+        height: auto;
+        overflow: visible;
+        flex-direction: row;
+        align-items: center;
+        gap: .35rem;
+        background: none;
+        border: 0;
+        padding: 0;
+      }
+
+      .nav__panel a {
+        border-bottom: 0;
+        min-height: 44px;
+        padding: .5rem .85rem;
+        border-radius: 9px;
+        font-weight: 500;
+        font-size: .9375rem;
+        letter-spacing: 0;
+        transition: color .18s var(--ease), background-color .18s var(--ease);
+      }
+
+      .nav__panel a:hover {
+        background: rgba(124, 58, 237, .18);
+        color: var(--text)
+      }
+
+      .nav__cta {
+        margin-left: .6rem
+      }
+    }
+
+    /* =========================================================
+   Hero
+   ========================================================= */
+    .hero {
+      position: relative;
+      padding-block: clamp(2.25rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5.5rem);
+      isolation: isolate;
+      overflow: hidden;
+    }
+
+    /* one light source, page-wide, in the committed violet */
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -38vw;
+      left: 50%;
+      width: min(150vw, 1240px);
+      height: min(150vw, 1240px);
+      transform: translateX(-58%);
+      background: radial-gradient(circle at 50% 50%,
+          rgba(124, 58, 237, .34) 0%,
+          rgba(124, 58, 237, .14) 34%,
+          rgba(124, 58, 237, .05) 55%,
+          rgba(124, 58, 237, 0) 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 8%;
+      right: -20%;
+      width: min(90vw, 620px);
+      height: min(90vw, 620px);
+      background: radial-gradient(circle at 50% 50%, rgba(34, 211, 238, .13) 0%, rgba(34, 211, 238, 0) 62%);
+      pointer-events: none;
+    }
+
+    .hero__grid {
+      display: grid;
+      gap: clamp(1.75rem, 4vw, 2.5rem)
+    }
+
+    .hero h1 {
+      font-size: clamp(2.05rem, 1.15rem + 3.6vw, 3.9rem);
+      font-weight: 800;
+      letter-spacing: -.035em;
+      line-height: 1.04;
+      max-width: 19ch;
+    }
+
+    /* el número va en Inter: la cifra manda sobre el estilo */
+    .hero h1 .num {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: .94em;
+      letter-spacing: -.045em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hero__sub {
+      color: var(--text-2);
+      font-size: clamp(1rem, .95rem + .35vw, 1.125rem);
+      line-height: 1.6;
+      max-width: 44ch;
+      margin-top: clamp(.9rem, 2vw, 1.15rem);
+    }
+
+    /* ---------- signup form ---------- */
+    .signup {
+      margin-top: clamp(1.5rem, 3.5vw, 2rem);
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: clamp(1.1rem, 3vw, 1.65rem);
+      display: grid;
+      gap: 1rem;
+    }
+
+    .field {
+      display: grid;
+      gap: .4rem
+    }
+
+    .field label {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text-2);
+      letter-spacing: .01em;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 52px;
+      padding: .7rem .95rem;
+      background: var(--field);
+      border: 1px solid var(--line-2);
+      border-radius: 11px;
+      color: var(--text);
+      font-size: 1rem;
+      transition: border-color .2s var(--ease), box-shadow .2s var(--ease), background-color .2s var(--ease);
+    }
+
+    .field input::placeholder {
+      color: var(--text-3)
+    }
+
+    .field input:hover {
+      border-color: rgba(167, 139, 250, .55)
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: #120D25;
+      box-shadow: 0 0 0 4px rgba(34, 211, 238, .16);
+    }
+
+    .field.is-invalid input {
+      border-color: var(--danger);
+      box-shadow: 0 0 0 4px rgba(251, 113, 133, .14);
+    }
+
+    .err {
+      font-size: .8125rem;
+      line-height: 1.45;
+      color: var(--danger-text);
+      min-height: 0;
+    }
+
+    .err:empty {
+      display: none
+    }
+
+    .check {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: .7rem;
+      align-items: start;
+    }
+
+    .check input {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      margin-top: .15rem;
+      display: grid;
+      place-content: center;
+      background: var(--field);
+      border: 1.5px solid var(--line-2);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color .16s var(--ease), border-color .16s var(--ease);
+    }
+
+    .check input::after {
+      content: "";
+      width: 11px;
+      height: 6px;
+      border-left: 2.5px solid var(--ink-on-cta);
+      border-bottom: 2.5px solid var(--ink-on-cta);
+      transform: rotate(-45deg) scale(0) translate(1px, -1px);
+      transform-origin: center;
+      transition: transform .16s var(--ease);
+    }
+
+    .check input:hover {
+      border-color: rgba(167, 139, 250, .6)
+    }
+
+    .check input:checked {
+      background: var(--cta);
+      border-color: var(--cta)
+    }
+
+    .check input:checked::after {
+      transform: rotate(-45deg) scale(1) translate(1px, -1px)
+    }
+
+    .check input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, .16);
+    }
+
+    .check.is-invalid input {
+      border-color: var(--danger);
+      background: rgba(251, 113, 133, .10)
+    }
+
+    .check label {
+      font-size: .8125rem;
+      line-height: 1.5;
+      color: var(--text-2);
+      cursor: pointer;
+    }
+
+    .check label a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px
+    }
+
+    .signup__genres {
+      display: flex;
+      align-items: baseline;
+      gap: .4rem;
+      flex-wrap: wrap;
+      font-size: .8125rem;
+      color: var(--text-3);
+      border-top: 1px solid rgba(167, 139, 250, .14);
+      padding-top: .8rem;
+      margin-top: -.1rem;
+    }
+
+    .signup__genres b {
+      color: var(--text-2);
+      font-weight: 500
+    }
+
+    .signup__note {
+      font-size: .8125rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .signup__note::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: .8;
+      flex: 0 0 auto;
+    }
+
+    .status {
+      font-size: .875rem;
+      line-height: 1.5;
+      border-radius: 11px;
+      transition: background-color .25s var(--ease);
+    }
+
+    .status:empty {
+      display: none
+    }
+
+    .status.is-ok {
+      padding: .75rem .9rem;
+      background: rgba(34, 211, 238, .10);
+      border: 1px solid rgba(34, 211, 238, .34);
+      color: #A5F3FC;
+    }
+
+    .status.is-error {
+      padding: .75rem .9rem;
+      background: rgba(251, 113, 133, .10);
+      border: 1px solid rgba(251, 113, 133, .36);
+      color: var(--danger-text);
+    }
+
+    /* ---------- media slots ---------- */
+    .media {
+      position: relative;
+      margin: 0;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background:
+        radial-gradient(120% 90% at 18% 12%, #33215F 0%, #241847 38%, #150F2D 72%, #0E0A1E 100%);
+      aspect-ratio: 4 / 3;
+      isolation: isolate;
+    }
+
+    .media__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 2;
+    }
+
+    .media__ph {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: .55rem;
+      padding: 1rem;
+      text-align: center;
+      z-index: 1;
+    }
+
+    .media__file {
+      font-size: .8125rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: rgba(248, 250, 252, .92);
+      padding: .35rem .7rem;
+      background: rgba(10, 7, 23, .42);
+      border: 1px solid rgba(167, 139, 250, .30);
+      border-radius: 99px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .media__dim {
+      font-size: .6875rem;
+      letter-spacing: .06em;
+      color: rgba(191, 178, 222, .72);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .media__art {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 64%;
+      aspect-ratio: 1;
+      background:
+        linear-gradient(135deg, rgba(124, 58, 237, .35), rgba(34, 211, 238, .16));
+      border-radius: 50%;
+      filter: blur(38px);
+      z-index: 0;
+    }
+
+    /* hero media frame with HUD brackets */
+    .hero__media {
+      position: relative;
+      padding: 0;
+    }
+
+    .hero__media::before,
+    .hero__media::after {
+      content: "";
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: var(--accent);
+      border-style: solid;
+      border-width: 0;
+      opacity: .85;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .hero__media::before {
+      top: -6px;
+      left: -6px;
+      border-top-width: 2px;
+      border-left-width: 2px;
+      border-top-left-radius: 8px;
+    }
+
+    .hero__media::after {
+      bottom: -6px;
+      right: -6px;
+      border-bottom-width: 2px;
+      border-right-width: 2px;
+      border-bottom-right-radius: 8px;
+    }
+
+    @media (min-width:600px) {
+      .media {
+        aspect-ratio: 16 / 11
+      }
+
+      .hero__media .media {
+        aspect-ratio: 4 / 3
+      }
+    }
+
+    @media (min-width:960px) {
+      :root {
+        --gutter: 2rem
+      }
+
+      .hero__grid {
+        grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+        align-items: start;
+        gap: clamp(2rem, 4vw, 4rem);
+      }
+
+      .hero__lead {
+        grid-column: 1
+      }
+
+      .hero__media {
+        grid-column: 2;
+        grid-row: 1;
+        align-self: center;
+        margin-top: 0
+      }
+
+      .hero__media .media {
+        aspect-ratio: 5 / 6;
+        border-radius: var(--r-lg)
+      }
+
+      .hero h1 {
+        max-width: 18ch
+      }
+
+      .sec-head {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+        gap: 2.5rem;
+        align-items: center;
+      }
+
+      .sec-head h2 {
+        max-width: 22ch
+      }
+
+      .rule {
+        display: flex
+      }
+
+      .plan-band .wrap {
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        gap: clamp(2rem, 4vw, 4rem);
+        align-items: center;
+      }
+
+      .plan {
+        max-width: none
+      }
+    }
+
+    /* =========================================================
+   Benefits
+   ========================================================= */
+    .benefits {
+      display: grid;
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+
+    .benefit {
+      background: var(--card);
+      padding: clamp(1.25rem, 3vw, 1.9rem);
+      display: grid;
+      gap: .85rem;
+      align-content: start;
+      transition: background-color .25s var(--ease);
+    }
+
+    .benefit__head {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem
+    }
+
+    .benefit__head svg {
+      width: 26px;
+      height: 26px;
+      flex: 0 0 auto;
+      margin-top: .1rem;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.6;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .benefit h3 {
+      font-size: 1.0625rem;
+      letter-spacing: -.015em;
+      line-height: 1.3;
+    }
+
+    .benefit p {
+      color: var(--text-2);
+      font-size: .9375rem;
+      line-height: 1.6
+    }
+
+    @media (min-width:760px) {
+      .benefits {
+        grid-template-columns: repeat(3, 1fr)
+      }
+
+      .benefit {
+        padding: 1.9rem 1.6rem
+      }
+    }
+
+    /* incentive band */
+    .incentive {
+      margin-top: clamp(1rem, 2.5vw, 1.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.5rem;
+      padding: clamp(1.1rem, 2.6vw, 1.5rem) clamp(1.1rem, 3vw, 1.75rem);
+      border-radius: var(--r);
+      background:
+        linear-gradient(96deg, rgba(124, 58, 237, .26), rgba(28, 21, 53, .9) 58%);
+      border: 1px solid rgba(167, 139, 250, .30);
+    }
+
+    .incentive p {
+      flex: 1 1 20rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(.95rem, .85rem + .5vw, 1.15rem);
+      line-height: 1.4;
+      letter-spacing: -.015em;
+      color: var(--text);
+      max-width: 46ch;
+    }
+
+    .incentive .btn {
+      flex: 0 0 auto
+    }
+
+    /* =========================================================
+   How it works
+   ========================================================= */
+    .steps {
+      position: relative;
+      display: grid;
+      gap: clamp(1.25rem, 3vw, 2rem)
+    }
+
+    .steps::before {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 16px;
+      bottom: 24px;
+      width: 1px;
+      background: linear-gradient(180deg, rgba(34, 211, 238, .55), rgba(124, 58, 237, .45) 55%, rgba(124, 58, 237, 0));
+    }
+
+    .step {
+      position: relative;
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: clamp(.9rem, 2.4vw, 1.35rem);
+      align-items: start;
+    }
+
+    .step__n {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-content: center;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1px solid rgba(34, 211, 238, .34);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: .9375rem;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      z-index: 1;
+    }
+
+    .step__body {
+      padding-top: .45rem;
+      min-width: 0
+    }
+
+    .step__body h3 {
+      font-size: 1.0625rem;
+      line-height: 1.3;
+      letter-spacing: -.015em
+    }
+
+    .step__body>p {
+      color: var(--text-2);
+      font-size: .9375rem;
+      margin-top: .35rem;
+      max-width: 52ch
+    }
+
+    /* genre selector */
+    .genres {
+      margin-top: 1rem;
+      max-width: 40rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      padding: clamp(.95rem, 2.4vw, 1.2rem);
+      display: grid;
+      gap: .85rem;
+    }
+
+    .genres__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: .5rem 1rem;
+    }
+
+    .genres__count {
+      font-size: .8125rem;
+      color: var(--text-3);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .01em;
+    }
+
+    .genres__count b {
+      color: var(--accent);
+      font-weight: 600
+    }
+
+    .genres__link {
+      font-size: .8125rem
+    }
+
+    @media (max-width:560px) {
+      .genres__head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: .45rem
+      }
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      min-height: 44px;
+      padding: .5rem 1rem;
+      background: rgba(21, 15, 43, .8);
+      border: 1px solid var(--line-2);
+      border-radius: 99px;
+      color: var(--text-2);
+      font-size: .9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color .18s var(--ease), border-color .18s var(--ease),
+        color .18s var(--ease), transform .18s var(--ease);
+    }
+
+    .chip::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      background: rgba(167, 139, 250, .35);
+      transition: background-color .18s var(--ease), box-shadow .18s var(--ease);
+      flex: 0 0 auto;
+    }
+
+    .chip:hover {
+      border-color: rgba(34, 211, 238, .55);
+      color: var(--text);
+      transform: translateY(-1px)
+    }
+
+    .chip[aria-pressed="true"] {
+      background: rgba(34, 211, 238, .13);
+      border-color: rgba(34, 211, 238, .65);
+      color: var(--text);
+    }
+
+    .chip[aria-pressed="true"]::before {
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, .18);
+    }
+
+    .chip:active {
+      transform: translateY(0)
+    }
+
+    /* =========================================================
+   Gallery
+   ========================================================= */
+    .gallery {
+      display: grid;
+      gap: .75rem
+    }
+
+    .gallery figure {
+      position: relative;
+      margin: 0;
+      border-radius: var(--r);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .gallery .media {
+      aspect-ratio: 4 / 3;
+      border: 0;
+      border-radius: 0
+    }
+
+    .gallery figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 4;
+      padding: 2.6rem .85rem .8rem;
+      font-size: .8125rem;
+      font-weight: 500;
+      color: rgba(248, 250, 252, .95);
+      background: linear-gradient(180deg, rgba(10, 7, 23, 0), rgba(10, 7, 23, .82));
+      pointer-events: none;
+    }
+
+    .gallery figcaption .media__dim {
+      display: block;
+      margin-top: .1rem;
+      font-size: .6875rem;
+      color: rgba(191, 178, 222, .6);
+    }
+
+    @media (min-width:820px) {
+      .gallery {
+        grid-template-columns: 1.3fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: .85rem;
+        min-height: 520px;
+      }
+
+      .gallery figure:first-child {
+        grid-row: span 2
+      }
+
+      .gallery .media {
+        aspect-ratio: auto;
+        height: 100%
+      }
+
+      .gallery figure {
+        min-height: 0
+      }
+    }
+
+    /* =========================================================
+   Plan
+   ========================================================= */
+    .plan-band {
+      position: relative;
+      background: #150F31;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .plan-band::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: 50%;
+      right: -10%;
+      width: min(120vw, 900px);
+      height: min(120vw, 900px);
+      transform: translateY(-50%);
+      background: radial-gradient(circle at 50% 50%, rgba(124, 58, 237, .30) 0%, rgba(124, 58, 237, 0) 66%);
+      pointer-events: none;
+    }
+
+    .plan-band .wrap {
+      display: grid;
+      gap: clamp(1.5rem, 3vw, 2rem)
+    }
+
+    .plan-intro h2 {
+      font-size: clamp(1.5rem, 1rem + 2.1vw, 2.3rem);
+      letter-spacing: -.03em;
+      max-width: 20ch;
+    }
+
+    .plan-intro p {
+      color: var(--text-2);
+      font-size: 1rem;
+      max-width: 34ch;
+      margin-top: .9rem;
+    }
+
+    .plan {
+      max-width: 34rem;
+      margin-inline: 0;
+      background: var(--card);
+      border: 1px solid rgba(34, 211, 238, .30);
+      border-radius: var(--r-lg);
+      padding: clamp(1.35rem, 4vw, 2.25rem);
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    .plan__name {
+      font-family: var(--font-display);
+      font-size: .9375rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--text-2);
+    }
+
+    .plan__price {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: .1rem .6rem;
+      font-family: var(--font-body);
+      font-weight: 800;
+      letter-spacing: -.045em;
+      line-height: 1;
+      font-size: clamp(2.5rem, 1.5rem + 4vw, 3.6rem);
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      margin-top: -.35rem;
+    }
+
+    .plan__price small {
+      font-family: var(--font-body);
+      font-size: .9375rem;
+      font-weight: 500;
+      letter-spacing: 0;
+      color: var(--text-2);
+    }
+
+    .plan__cancel {
+      font-size: .875rem;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: .45rem;
+      margin-top: -.65rem;
+    }
+
+    .plan__cancel svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round
+    }
+
+    .plan__list {
+      display: grid;
+      gap: .6rem;
+      padding-block: 1.15rem;
+      border-top: 1px solid rgba(167, 139, 250, .14)
+    }
+
+    .plan__list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: .7rem;
+      align-items: start;
+      font-size: .9375rem;
+      color: var(--text-2);
+      line-height: 1.5;
+    }
+
+    .plan__list svg {
+      width: 20px;
+      height: 20px;
+      margin-top: .1rem;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* =========================================================
+   Social proof
+   ========================================================= */
+    .voices {
+      display: grid;
+      gap: .85rem
+    }
+
+    @media (min-width:680px) {
+      .voices {
+        grid-template-columns: repeat(2, 1fr)
+      }
+    }
+
+    @media (min-width:1000px) {
+      .voices {
+        grid-template-columns: repeat(3, 1fr)
+      }
+    }
+
+    .voice {
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+      padding: clamp(1.15rem, 2.4vw, 1.45rem);
+      border: 1px solid var(--line);
+      border-radius: var(--r);
+      background: var(--card);
+    }
+
+    .voice__mark {
+      width: 22px;
+      height: 22px;
+      flex: 0 0 auto;
+      fill: var(--accent);
+      fill-opacity: .62;
+      stroke: none;
+    }
+
+    .voice blockquote {
+      margin: 0
+    }
+
+    .voice blockquote p {
+      font-size: .9375rem;
+      line-height: 1.6;
+      color: var(--text-2);
+      text-wrap: pretty;
+    }
+
+    .voice__by {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: .65rem;
+      padding-top: .9rem;
+      border-top: 1px solid rgba(167, 139, 250, .14);
+    }
+
+    .voice__avatar {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: grid;
+      place-content: center;
+      border-radius: 50%;
+      background: rgba(124, 58, 237, .24);
+      border: 1px solid rgba(167, 139, 250, .32);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: var(--text);
+    }
+
+    .voice__who {
+      display: grid;
+      gap: .05rem;
+      line-height: 1.35
+    }
+
+    .voice__who b {
+      font-size: .875rem;
+      font-weight: 600;
+      color: var(--text)
+    }
+
+    .voice__who span {
+      font-size: .75rem;
+      color: var(--text-3)
+    }
+
+    .share {
+      margin-top: clamp(1.25rem, 3vw, 1.6rem);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      align-items: center;
+    }
+
+    .share__hint {
+      font-size: .8125rem;
+      color: var(--text-3);
+      flex: 1 1 12rem;
+    }
+
+    /* =========================================================
+   Feedback
+   ========================================================= */
+    .feedback {
+      display: grid;
+      gap: 1.25rem;
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      background: var(--card);
+    }
+
+    .feedback h2 {
+      font-size: clamp(1.35rem, 1rem + 1.4vw, 1.85rem);
+      letter-spacing: -.025em
+    }
+
+    .feedback p {
+      color: var(--text-2);
+      font-size: .9375rem;
+      max-width: 48ch;
+      margin-top: .5rem
+    }
+
+    @media (min-width:760px) {
+      .feedback {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 2rem;
+      }
+    }
+
+    /* =========================================================
+   Footer
+   ========================================================= */
+    .foot {
+      border-top: 1px solid var(--line);
+      padding-block: clamp(1.75rem, 4vw, 2.5rem);
+      background: var(--bg-deep);
+    }
+
+    .foot__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .75rem 1.5rem;
+      justify-content: space-between
+    }
+
+    .foot p {
+      font-size: .8125rem;
+      color: var(--text-3);
+      line-height: 1.6
+    }
+
+    @media (min-width:760px) {
+      .foot p {
+        text-align: right
+      }
+    }
+
+    .foot .logo {
+      font-size: 1rem;
+      margin-right: 0
+    }
+
+    /* =========================================================
+   Confirmación de registro
+   ========================================================= */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem
+    }
+
+    .modal[hidden] {
+      display: none
+    }
+
+    .modal__scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 3, 16, .78);
+      animation: scrim-in .2s ease-out both
+    }
+
+    .modal__card {
+      position: relative;
+      width: min(100%, 26rem);
+      max-height: calc(100vh - 2.5rem);
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      border-radius: var(--r-lg);
+      padding: clamp(1.4rem, 4vw, 1.9rem);
+      display: grid;
+      gap: .85rem;
+      justify-items: center;
+      text-align: center;
+      animation: modal-in .26s var(--ease) both
+    }
+
+    .modal__card:focus {
+      outline: none
+    }
+
+    .modal__icon {
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-content: center;
+      border-radius: 50%;
+      background: rgba(34, 211, 238, .12);
+      border: 1px solid rgba(34, 211, 238, .42)
+    }
+
+    .modal__icon svg {
+      width: 26px;
+      height: 26px;
+      stroke: var(--accent);
+      fill: none;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round
+    }
+
+    .modal__icon path {
+      stroke-dasharray: 26;
+      stroke-dashoffset: 26;
+      animation: check-in .42s .1s var(--ease) forwards
+    }
+
+    .modal__title {
+      font-size: clamp(1.2rem, 1rem + .9vw, 1.5rem);
+      letter-spacing: -.02em
+    }
+
+    .modal__text {
+      font-size: .9375rem;
+      line-height: 1.55;
+      color: var(--text-2);
+      max-width: 30ch
+    }
+
+    .modal__data {
+      width: 100%;
+      display: grid;
+      gap: .55rem;
+      margin: .1rem 0 .3rem;
+      padding-top: .95rem;
+      border-top: 1px solid rgba(167, 139, 250, .16);
+      text-align: left
+    }
+
+    .modal__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem
+    }
+
+    .modal__row dt {
+      font-size: .75rem;
+      color: var(--text-3);
+      flex: 0 0 auto
+    }
+
+    .modal__row dd {
+      font-size: .875rem;
+      font-weight: 500;
+      color: var(--text);
+      text-align: right;
+      overflow-wrap: anywhere
+    }
+
+    .modal__foot {
+      font-size: .75rem;
+      color: var(--text-3)
+    }
+
+    @keyframes modal-in {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(.97)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    @keyframes scrim-in {
+      from {
+        opacity: 0
+      }
+
+      to {
+        opacity: 1
+      }
+    }
+
+    @keyframes check-in {
+      to {
+        stroke-dashoffset: 0
+      }
+    }
+
+    /* =========================================================
+   Motion
+   ========================================================= */
+    @media (prefers-reduced-motion:no-preference) {
+      .js [data-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 20px, 0);
+        transition: opacity .7s var(--ease), transform .7s var(--ease);
+        transition-delay: calc(var(--d, 0) * 70ms);
+        will-change: opacity, transform;
+      }
+
+      .js [data-reveal="rise-sm"] {
+        transform: translate3d(0, 12px, 0)
+      }
+
+      .js [data-reveal].is-in {
+        opacity: 1;
+        transform: none;
+        will-change: auto
+      }
+
+      .js .hero__lead [data-stage],
+      .js .hero__media[data-stage] {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        animation: stage-in .9s var(--ease) forwards;
+        animation-delay: calc(var(--s, 0) * 110ms + 80ms);
+      }
+
+      .js .hero__media[data-stage] {
+        animation-name: stage-in-media
+      }
+
+      @keyframes stage-in {
+        to {
+          opacity: 1;
+          transform: none
+        }
+      }
+
+      @keyframes stage-in-media {
+        to {
+          opacity: 1;
+          transform: none
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .js [data-reveal] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+
+      .js .hero__lead [data-stage],
+      .js .hero__media[data-stage] {
+        opacity: 1 !important;
+        transform: none !important
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip" href="#registro">Ir al formulario de registro</a>
+
+  <!-- ============ MENÚ ============ -->
+  <header class="nav" id="nav">
+    <div class="nav__bar">
+      <a class="logo" href="#inicio" aria-label="PixelClub, ir al inicio">
+        <span class="logo__dot" aria-hidden="true"></span>
+        <span>Pixel<b>Club</b></span>
+      </a>
+
+      <button class="nav__toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navPanel"
+        aria-label="Abrir menú">
+        <svg class="ico-open" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+        <svg class="ico-close" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+
+      <nav class="nav__panel" id="navPanel" aria-label="Secciones del sitio">
+        <a href="#beneficios">Beneficios</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#opiniones">Opiniones</a>
+        <div class="nav__panel-foot">
+          <p>Juega sin consola por <b>$25.000</b> al mes.</p>
+          <span>Prueba piloto. No se realiza ningún cobro.</span>
+        </div>
+      </nav>
+
+      <a class="btn btn--cta btn--sm nav__cta" href="#registro">Unirme</a>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+
+        <div class="hero__lead">
+          <h1 id="hero-title" data-stage style="--s:0">
+            Juega más sin consola: todo por <span class="num">$25.000</span> al mes
+          </h1>
+
+          <p class="hero__sub" data-stage style="--s:1">
+            Suscríbete, entra desde tu celular, computador o televisor y juega en línea sin descargas.
+          </p>
+
+          <form class="signup" id="registro" novalidate data-stage style="--s:2">
+            <div class="field" id="f-nombre">
+              <label for="nombre">Nombre</label>
+              <input id="nombre" name="nombre" type="text" autocomplete="given-name" placeholder="Escribe tu nombre"
+                maxlength="80" required aria-describedby="err-nombre">
+              <p class="err" id="err-nombre" aria-live="polite"></p>
+            </div>
+
+            <div class="field" id="f-correo">
+              <label for="correo">Correo</label>
+              <input id="correo" name="correo" type="email" inputmode="email" autocomplete="email"
+                placeholder="tucorreo@ejemplo.com" maxlength="120" required aria-describedby="err-correo">
+              <p class="err" id="err-correo" aria-live="polite"></p>
+            </div>
+
+            <div class="check" id="f-autorizo">
+              <input type="checkbox" id="autorizo" name="autorizo" required aria-describedby="err-autorizo">
+              <label for="autorizo">
+                Autorizo el tratamiento de mis datos para esta prueba académica (Ley 1581 de 2012)
+              </label>
+            </div>
+            <p class="err" id="err-autorizo" aria-live="polite"></p>
+
+            <p class="signup__genres">
+              <span>Géneros elegidos:</span>
+              <b id="resumenGeneros">todavía ninguno</b>
+            </p>
+
+            <button class="btn btn--cta btn--block" type="submit" id="btnEnviar">
+              Quiero mi 50 % de descuento
+            </button>
+
+            <p class="signup__note">Prueba piloto. No se realiza ningún cobro.</p>
+
+            <p class="status" id="estado" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="hero__media hero__media-frame" data-stage style="--s:3">
+          <figure class="media">
+            <img class="media__img" src="img/hero.jpg" width="1200" height="900"
+              alt="Joven jugando desde su celular con PixelClub, sin consola ni descargas" onerror="this.remove()">
+            <span class="media__art" aria-hidden="true"></span>
+            <span class="media__ph" aria-hidden="true">
+              <svg class="pix pix--lg" viewBox="0 0 40 40" aria-hidden="true">
+                <rect x="0" y="16" width="8" height="8" />
+                <rect x="8" y="8" width="8" height="8" />
+                <rect x="16" y="0" width="8" height="8" />
+                <rect x="16" y="16" width="8" height="8" />
+                <rect x="24" y="24" width="8" height="8" />
+                <rect x="32" y="32" width="8" height="8" />
+              </svg>
+              <span class="media__file">img/hero.jpg</span>
+              <span class="media__dim">1200 × 900</span>
+            </span>
+          </figure>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ============ BENEFICIOS ============ -->
+    <section class="sec" id="beneficios" aria-labelledby="ben-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="ben-title">Tres razones para no comprar consola</h2>
+          <span class="rule" aria-hidden="true">
+            <svg class="pix" viewBox="0 0 40 40">
+              <rect x="0" y="16" width="8" height="8" />
+              <rect x="8" y="8" width="8" height="8" />
+              <rect x="16" y="0" width="8" height="8" />
+              <rect x="16" y="16" width="8" height="8" />
+              <rect x="24" y="24" width="8" height="8" />
+              <rect x="32" y="32" width="8" height="8" />
+            </svg>
+          </span>
+        </div>
+
+        <ul class="benefits">
+          <li class="benefit" data-reveal style="--d:0">
+            <div class="benefit__head"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2.5" y="4" width="14" height="10" rx="2" />
+                <path d="M9.5 7.2v3.6l3-1.8z" />
+                <path d="M6 17.8h7" />
+                <rect x="16.5" y="9" width="5" height="10" rx="1.6" />
+              </svg>
+              <h3>Juega donde quieras</h3>
+            </div>
+            <p>Entra desde tu celular, tu computador o el televisor de la sala. Sin consola y sin descargas.</p>
+          </li>
+
+          <li class="benefit" data-reveal style="--d:1">
+            <div class="benefit__head"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <ellipse cx="12" cy="6.4" rx="6.6" ry="2.7" />
+                <path d="M5.4 6.4v5.2c0 1.5 3 2.7 6.6 2.7s6.6-1.2 6.6-2.7V6.4" />
+                <path d="M5.4 11.6v5.2c0 1.5 3 2.7 6.6 2.7s6.6-1.2 6.6-2.7v-5.2" />
+              </svg>
+              <h3>Ahorra cada mes</h3>
+            </div>
+            <p>Un solo pago fijo de $25.000 al mes por el catálogo, en lugar de comprar cada juego por separado.</p>
+          </li>
+
+          <li class="benefit" data-reveal style="--d:2">
+            <div class="benefit__head"><svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="8.4" />
+                <circle cx="12" cy="12" r="3.4" />
+                <path d="M12 1.6v2.6M12 19.8v2.6M1.6 12h2.6M19.8 12h2.6" />
+              </svg>
+              <h3>Descubre juegos para ti</h3>
+            </div>
+            <p>Con los géneros que eliges y lo que juegas, te recomendamos el siguiente título que sí vas a terminar.
+            </p>
+          </li>
+        </ul>
+
+        <div class="incentive" data-reveal>
+          <p>Regístrate hoy y obtén 50 % de descuento en tu primer mes al lanzamiento.</p>
+          <a class="btn btn--ghost btn--sm" href="#registro">Registrarme</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓMO FUNCIONA ============ -->
+    <section class="sec" id="como-funciona" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="how-title">Cómo funciona</h2>
+          <span class="rule" aria-hidden="true">
+            <svg class="pix" viewBox="0 0 40 40">
+              <rect x="0" y="16" width="8" height="8" />
+              <rect x="8" y="8" width="8" height="8" />
+              <rect x="16" y="0" width="8" height="8" />
+              <rect x="16" y="16" width="8" height="8" />
+              <rect x="24" y="24" width="8" height="8" />
+              <rect x="32" y="32" width="8" height="8" />
+            </svg>
+          </span>
+        </div>
+
+        <ol class="steps">
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">1</span>
+            <div class="step__body">
+              <h3>Regístrate</h3>
+              <p>Nombre y correo. Nada de tarjetas ni datos de pago: esta es una prueba piloto.</p>
+            </div>
+          </li>
+
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">2</span>
+            <div class="step__body">
+              <h3>Elige tus géneros favoritos</h3>
+              <p>Acción, aventura, deportes, carreras o estrategia. Puedes marcar los que quieras.</p>
+
+              <div class="genres">
+                <div class="genres__head">
+                  <p class="genres__count" id="conteoGeneros" aria-live="polite">
+                    <b>0</b> de 5 géneros elegidos
+                  </p>
+                  <a class="link genres__link" href="#registro">Ir al registro</a>
+                </div>
+                <div class="chips" role="group" aria-label="Géneros que te gustan">
+                  <button class="chip" type="button" aria-pressed="false" data-genero="Acción">Acción</button>
+                  <button class="chip" type="button" aria-pressed="false" data-genero="Aventura">Aventura</button>
+                  <button class="chip" type="button" aria-pressed="false" data-genero="Deportes">Deportes</button>
+                  <button class="chip" type="button" aria-pressed="false" data-genero="Carreras">Carreras</button>
+                  <button class="chip" type="button" aria-pressed="false" data-genero="Estrategia">Estrategia</button>
+                </div>
+              </div>
+            </div>
+          </li>
+
+          <li class="step" data-reveal>
+            <span class="step__n" aria-hidden="true">3</span>
+            <div class="step__body">
+              <h3>Recibe tus recomendaciones por correo</h3>
+              <p>Con tus géneros armamos una lista de juegos para empezar, y te la enviamos al correo con el que te
+                registraste.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="sec" id="galeria" aria-labelledby="gal-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="gal-title">Así se vive PixelClub</h2>
+          <span class="rule" aria-hidden="true">
+            <svg class="pix" viewBox="0 0 40 40">
+              <rect x="0" y="16" width="8" height="8" />
+              <rect x="8" y="8" width="8" height="8" />
+              <rect x="16" y="0" width="8" height="8" />
+              <rect x="16" y="16" width="8" height="8" />
+              <rect x="24" y="24" width="8" height="8" />
+              <rect x="32" y="32" width="8" height="8" />
+            </svg>
+          </span>
+        </div>
+
+        <div class="gallery">
+          <figure data-reveal>
+            <div class="media">
+              <img class="media__img" src="img/galeria-1.jpg" width="800" height="600" loading="lazy" decoding="async"
+                alt="Persona jugando a PixelClub en el celular, en el bus" onerror="this.remove()">
+              <span class="media__art" aria-hidden="true"></span>
+              <span class="media__ph" aria-hidden="true">
+                <svg class="pix" viewBox="0 0 40 40">
+                  <rect x="0" y="16" width="8" height="8" />
+                  <rect x="8" y="8" width="8" height="8" />
+                  <rect x="16" y="0" width="8" height="8" />
+                  <rect x="16" y="16" width="8" height="8" />
+                  <rect x="24" y="24" width="8" height="8" />
+                  <rect x="32" y="32" width="8" height="8" />
+                </svg>
+                <span class="media__file">img/galeria-1.jpg</span>
+                <span class="media__dim">800 × 600</span>
+              </span>
+            </div>
+            <figcaption>Jugando en el celular</figcaption>
+          </figure>
+
+          <figure data-reveal style="--d:1">
+            <div class="media">
+              <img class="media__img" src="img/galeria-2.jpg" width="800" height="600" loading="lazy" decoding="async"
+                alt="Persona jugando a PixelClub en el computador de su casa" onerror="this.remove()">
+              <span class="media__art" aria-hidden="true"></span>
+              <span class="media__ph" aria-hidden="true">
+                <svg class="pix" viewBox="0 0 40 40">
+                  <rect x="0" y="16" width="8" height="8" />
+                  <rect x="8" y="8" width="8" height="8" />
+                  <rect x="16" y="0" width="8" height="8" />
+                  <rect x="16" y="16" width="8" height="8" />
+                  <rect x="24" y="24" width="8" height="8" />
+                  <rect x="32" y="32" width="8" height="8" />
+                </svg>
+                <span class="media__file">img/galeria-2.jpg</span>
+                <span class="media__dim">800 × 600</span>
+              </span>
+            </div>
+            <figcaption>Jugando en el computador</figcaption>
+          </figure>
+
+          <figure data-reveal style="--d:2">
+            <div class="media">
+              <img class="media__img" src="img/galeria-3.jpg" width="800" height="600" loading="lazy" decoding="async"
+                alt="Amigos jugando a PixelClub juntos en el televisor de la sala" onerror="this.remove()">
+              <span class="media__art" aria-hidden="true"></span>
+              <span class="media__ph" aria-hidden="true">
+                <svg class="pix" viewBox="0 0 40 40">
+                  <rect x="0" y="16" width="8" height="8" />
+                  <rect x="8" y="8" width="8" height="8" />
+                  <rect x="16" y="0" width="8" height="8" />
+                  <rect x="16" y="16" width="8" height="8" />
+                  <rect x="24" y="24" width="8" height="8" />
+                  <rect x="32" y="32" width="8" height="8" />
+                </svg>
+                <span class="media__file">img/galeria-3.jpg</span>
+                <span class="media__dim">800 × 600</span>
+              </span>
+            </div>
+            <figcaption>Jugando con amigos en el televisor</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PLAN ============ -->
+    <section class="sec plan-band" id="plan" aria-labelledby="plan-title">
+      <div class="wrap">
+        <div class="plan-intro" data-reveal>
+          <h2 id="plan-title">El plan</h2>
+          <p>Un solo plan, sin niveles ni permanencia. Todo el catálogo por el mismo pago mensual.</p>
+        </div>
+
+        <div class="plan" data-reveal>
+          <div>
+            <p class="plan__name">Plan PixelClub</p>
+            <p class="plan__price">$25.000 <small>COP / mes</small></p>
+            <p class="plan__cancel">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+              Cancela cuando quieras
+            </p>
+          </div>
+
+          <ul class="plan__list">
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg><span>Acceso al catálogo completo con un solo pago mensual.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg><span>Juega en celular, computador y televisor.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg><span>Recomendaciones según tus géneros favoritos.</span></li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6 9 17l-5-5" />
+              </svg><span>Sin consola, sin descargas y sin comprar juegos sueltos.</span></li>
+          </ul>
+
+          <a class="btn btn--cta btn--block" href="#registro">Quiero mi 50 % de descuento</a>
+          <p class="signup__note">Prueba piloto. No se realiza ningún cobro.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PRUEBA SOCIAL ============ -->
+    <section class="sec" id="opiniones" aria-labelledby="opi-title">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <h2 id="opi-title">Lo que opinan quienes la probaron</h2>
+          <span class="rule" aria-hidden="true">
+            <svg class="pix" viewBox="0 0 40 40">
+              <rect x="0" y="16" width="8" height="8" />
+              <rect x="8" y="8" width="8" height="8" />
+              <rect x="16" y="0" width="8" height="8" />
+              <rect x="16" y="16" width="8" height="8" />
+              <rect x="24" y="24" width="8" height="8" />
+              <rect x="32" y="32" width="8" height="8" />
+            </svg>
+          </span>
+        </div>
+
+        <p class="sec-sub" data-reveal>
+          Seis personas que probaron PixelClub durante el piloto cuentan cómo la usaron.
+        </p>
+
+        <!-- Opiniones redactadas para la maqueta. Reemplazar por las respuestas
+           reales del piloto antes de publicar el sitio. -->
+        <ul class="voices">
+          <li class="voice" data-reveal>
+            <svg class="voice__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+            </svg>
+            <blockquote>
+              <p>Tenía el celular lleno de juegos gratis con anuncios. Con PixelClub juego lo que quiero y no tuve que
+                comprar consola.</p>
+            </blockquote>
+            <div class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">VR</span>
+              <p class="voice__who"><b>Valentina R.</b><span>Bogotá</span></p>
+            </div>
+          </li>
+
+          <li class="voice" data-reveal style="--d:1">
+            <svg class="voice__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+            </svg>
+            <blockquote>
+              <p>Lo abrí en el bus y en la sala de mi casa con el mismo usuario. No descargué nada y arrancó rapidísimo.
+              </p>
+            </blockquote>
+            <div class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">AG</span>
+              <p class="voice__who"><b>Andrés G.</b><span>Medellín</span></p>
+            </div>
+          </li>
+
+          <li class="voice" data-reveal style="--d:2">
+            <svg class="voice__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+            </svg>
+            <blockquote>
+              <p>Marqué aventura y estrategia y las recomendaciones sí dieron en el gusto. Terminé un juego que nunca
+                habría buscado por mi cuenta.</p>
+            </blockquote>
+            <div class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">LM</span>
+              <p class="voice__who"><b>Laura M.</b><span>Cali</span></p>
+            </div>
+          </li>
+
+          <li class="voice" data-reveal style="--d:3">
+            <svg class="voice__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+            </svg>
+            <blockquote>
+              <p>Lo pusimos en el televisor y jugamos cuatro en la sala. Antes, para eso, había que llevar la consola a
+                donde fuera.</p>
+            </blockquote>
+            <div class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">JP</span>
+              <p class="voice__who"><b>Juan David P.</b><span>Barranquilla</span></p>
+            </div>
+          </li>
+
+          <li class="voice" data-reveal style="--d:4">
+            <svg class="voice__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+            </svg>
+            <blockquote>
+              <p>Me gustó que no hay contrato: pagué un mes, lo dejé un tiempo y volví sin trámites ni llamadas.</p>
+            </blockquote>
+            <div class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">SO</span>
+              <p class="voice__who"><b>Sara O.</b><span>Pereira</span></p>
+            </div>
+          </li>
+
+          <li class="voice" data-reveal style="--d:5">
+            <svg class="voice__mark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z" />
+            </svg>
+            <blockquote>
+              <p>Entré convencido de que iba a ir lento. Con buena conexión va bien, y por $25.000 no hay excusa para no
+                probarlo.</p>
+            </blockquote>
+            <div class="voice__by">
+              <span class="voice__avatar" aria-hidden="true">CT</span>
+              <p class="voice__who"><b>Camilo T.</b><span>Bucaramanga</span></p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="share" data-reveal>
+          <p class="share__hint">¿Conoces a alguien que también quiera dejar la consola?</p>
+          <button class="btn btn--ghost btn--sm" type="button" id="btnWhatsapp">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" style="fill:currentColor;stroke:none">
+              <path
+                d="M19.05 4.91A9.82 9.82 0 0 0 12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.91-7.02zm-7.01 15.24h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.27.86 5.82 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.69 8.23-8.22 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.43.06-.66.31-.23.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.14-1.18-.07-.1-.23-.16-.48-.29z" />
+            </svg>
+            Compartir por WhatsApp
+          </button>
+          <button class="btn btn--ghost btn--sm" type="button" id="btnCopiar">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"
+              stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13.5a4 4 0 0 0 5.66 0l3-3a4 4 0 1 0-5.66-5.66L11.5 6.3" />
+              <path d="M14 10.5a4 4 0 0 0-5.66 0l-3 3a4 4 0 1 0 5.66 5.66l1.5-1.5" />
+            </svg>
+            <span id="txtCopiar">Copiar enlace</span>
+          </button>
+          <p class="status" id="estadoCompartir" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEEDBACK ============ -->
+    <section class="sec sec--tight" id="encuesta" aria-labelledby="fb-title">
+      <div class="wrap">
+        <div class="feedback" data-reveal>
+          <div>
+            <h2 id="fb-title">Ayúdanos a mejorar</h2>
+            <p>Cuéntanos qué te faltó para decidirte. La encuesta nos dice qué cambiar antes del lanzamiento.</p>
+          </div>
+          <div>
+            <button class="btn btn--cta" type="button" id="btnEncuesta">
+              Responder encuesta
+              <span class="sr-only">(se abre en una pestaña nueva)</span>
+            </button>
+            <p class="status" id="estadoEncuesta" role="status" aria-live="polite" style="margin-top:.6rem"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PIE ============ -->
+  <footer class="foot">
+    <div class="wrap foot__inner">
+      <a class="logo" href="#inicio" aria-label="PixelClub, ir al inicio">
+        <span class="logo__dot" aria-hidden="true"></span>
+        <span>Pixel<b>Club</b></span>
+      </a>
+      <p>PixelClub. Proyecto académico, ACA Plan de Negocio 2026.</p>
+    </div>
+  </footer>
+
+  <!-- Confirmación de registro -->
+  <div class="modal" id="modalExito" hidden>
+    <div class="modal__scrim" data-modal-close></div>
+
+    <div class="modal__card" role="dialog" aria-modal="true" aria-labelledby="exitoTitulo"
+      aria-describedby="exitoTexto" tabindex="-1">
+      <span class="modal__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24">
+          <path d="M20 6 9 17l-5-5" />
+        </svg>
+      </span>
+
+      <h2 class="modal__title" id="exitoTitulo">¡Registro exitoso!</h2>
+
+      <p class="modal__text" id="exitoTexto">
+        Quedaste en la lista de la prueba piloto de PixelClub. Te escribiremos cuando abramos.
+      </p>
+
+      <dl class="modal__data" id="exitoDatos"></dl>
+
+      <button class="btn btn--cta btn--block" type="button" id="modalCerrar">Listo</button>
+
+      <p class="modal__foot">Prueba piloto: no se realiza ningún cobro.</p>
+    </div>
+  </div>
+
+  <script>
+    const URL_REGISTRO = "PEGAR_URL_DE_APPS_SCRIPT";
+    const URL_FORMULARIO = "https://docs.google.com/forms/d/e/1FAIpQLSfgXTIHPMoLVRpxE1OyTAUFLoiO3hy7z1m_ZaaNtw_XXL2BcA/viewform";
+
+    (function () {
+      "use strict";
+
+      document.documentElement.classList.remove("no-js");
+      document.documentElement.classList.add("js");
+
+      /* ---------------------------------------------------------
+         Utilidades
+         --------------------------------------------------------- */
+      var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+      var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+      function urlConfigurada(url) {
+        return typeof url === "string" &&
+          /^https?:\/\/\S+/i.test(url.trim()) &&
+          url.indexOf("PEGAR_") === -1;
+      }
+
+      /* ---------------------------------------------------------
+         Envío de eventos al Apps Script (opcional y silencioso)
+         --------------------------------------------------------- */
+      function enviar(tipo, datos) {
+        if (!urlConfigurada(URL_REGISTRO)) {
+          return Promise.resolve(false);
+        }
+        var cuerpo = new URLSearchParams({
+          tipo: tipo,
+          nombre: (datos && datos.nombre) || "",
+          correo: (datos && datos.correo) || "",
+          generos: (datos && datos.generos) || ""
+        });
+        return fetch(URL_REGISTRO, {
+          method: "POST",
+          mode: "no-cors",
+          body: cuerpo
+        }).then(function () { return true; })
+          .catch(function () { return false; });
+      }
+
+      /* Una visita por sesión */
+      try {
+        if (!sessionStorage.getItem("pc_visita")) {
+          sessionStorage.setItem("pc_visita", "1");
+          enviar("visita", null);
+        }
+      } catch (e) {
+        /* sessionStorage bloqueado: no se cuenta la visita */
+      }
+
+      /* ---------------------------------------------------------
+         Navegación móvil
+         --------------------------------------------------------- */
+      var nav = $("#nav");
+      var navToggle = $("#navToggle");
+      var navPanel = $("#navPanel");
+
+      function cerrarMenu() {
+        if (!nav) return;
+        nav.classList.remove("is-open");
+        document.body.style.overflow = "";
+        if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+        if (navToggle) navToggle.setAttribute("aria-label", "Abrir menú");
+      }
+
+      if (navToggle) {
+        navToggle.addEventListener("click", function () {
+          var abierto = nav.classList.toggle("is-open");
+          document.body.style.overflow = abierto ? "hidden" : "";
+          navToggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+          navToggle.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
+        });
+      }
+
+      if (navPanel) {
+        navPanel.addEventListener("click", function (e) {
+          if (e.target.closest("a")) cerrarMenu();
+        });
+      }
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") cerrarMenu();
+      });
+
+      document.addEventListener("click", function (e) {
+        if (!nav || !nav.classList.contains("is-open")) return;
+        if (!nav.contains(e.target)) cerrarMenu();
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 880) cerrarMenu();
+      });
+
+      /* Sombra del menú fijo al hacer scroll */
+      var ultimoScroll = -1;
+      function actualizarNav() {
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        if (y === ultimoScroll) return;
+        ultimoScroll = y;
+        if (!nav) return;
+        if (y > 8) nav.classList.add("is-stuck");
+        else nav.classList.remove("is-stuck");
+      }
+      window.addEventListener("scroll", actualizarNav, { passive: true });
+      actualizarNav();
+
+      /* ---------------------------------------------------------
+         Revelado al hacer scroll
+         --------------------------------------------------------- */
+      var revelables = $$("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entradas) {
+          entradas.forEach(function (entrada) {
+            if (entrada.isIntersecting) {
+              entrada.target.classList.add("is-in");
+              obs.unobserve(entrada.target);
+            }
+          });
+        }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+        revelables.forEach(function (el) { obs.observe(el); });
+      } else {
+        revelables.forEach(function (el) { el.classList.add("is-in"); });
+      }
+
+      /* ---------------------------------------------------------
+         Géneros
+         --------------------------------------------------------- */
+      var chips = $$(".chip");
+      var resumen = $("#resumenGeneros");
+      var conteo = $("#conteoGeneros");
+
+      function generosElegidos() {
+        return chips
+          .filter(function (c) { return c.getAttribute("aria-pressed") === "true"; })
+          .map(function (c) { return c.getAttribute("data-genero"); });
+      }
+
+      function pintarGeneros() {
+        var lista = generosElegidos();
+        if (resumen) {
+          resumen.textContent = lista.length ? lista.join(", ") : "todavía ninguno";
+        }
+        if (conteo) {
+          conteo.innerHTML = "<b>" + lista.length + "</b> de 5 géneros elegidos";
+        }
+      }
+
+      chips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var activo = chip.getAttribute("aria-pressed") === "true";
+          chip.setAttribute("aria-pressed", activo ? "false" : "true");
+          pintarGeneros();
+        });
+      });
+      pintarGeneros();
+
+      /* ---------------------------------------------------------
+         Validación y envío del registro
+         --------------------------------------------------------- */
+      var form = $("#registro");
+      var inNombre = $("#nombre");
+      var inCorreo = $("#correo");
+      var inAutorizo = $("#autorizo");
+      var estado = $("#estado");
+
+      var RE_CORREO = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+
+      function marcarError(campo, texto, cajaError) {
+        var contenedor = $("#f-" + campo);
+        if (contenedor) contenedor.classList.add("is-invalid");
+        var err = $("#err-" + campo);
+        if (err) err.textContent = texto;
+        if (cajaError) cajaError.setAttribute("aria-invalid", "true");
+      }
+
+      function limpiarError(campo, cajaError) {
+        var contenedor = $("#f-" + campo);
+        if (contenedor) contenedor.classList.remove("is-invalid");
+        var err = $("#err-" + campo);
+        if (err) err.textContent = "";
+        if (cajaError) cajaError.removeAttribute("aria-invalid");
+      }
+
+      function validar() {
+        var ok = true;
+        var primero = null;
+
+        var nombre = inNombre.value.trim();
+        if (nombre.length < 2) {
+          marcarError("nombre", "Escribe tu nombre (mínimo 2 letras).", inNombre);
+          if (!primero) primero = inNombre;
+          ok = false;
+        } else if (!/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/.test(nombre)) {
+          marcarError("nombre", "Tu nombre necesita al menos una letra.", inNombre);
+          if (!primero) primero = inNombre;
+          ok = false;
+        } else {
+          limpiarError("nombre", inNombre);
+        }
+
+        var correo = inCorreo.value.trim();
+        if (!correo) {
+          marcarError("correo", "Escribe tu correo.", inCorreo);
+          if (!primero) primero = inCorreo;
+          ok = false;
+        } else if (!RE_CORREO.test(correo)) {
+          marcarError("correo", "Ese correo no parece válido. Ejemplo: nombre@correo.com", inCorreo);
+          if (!primero) primero = inCorreo;
+          ok = false;
+        } else {
+          limpiarError("correo", inCorreo);
+        }
+
+        if (!inAutorizo.checked) {
+          marcarError("autorizo", "Necesitamos tu autorización para tratar los datos.", inAutorizo);
+          if (!primero) primero = inAutorizo;
+          ok = false;
+        } else {
+          limpiarError("autorizo", inAutorizo);
+        }
+
+        if (primero) primero.focus();
+        return ok;
+      }
+
+      [inNombre, inCorreo].forEach(function (input) {
+        input.addEventListener("input", function () {
+          var campo = input.id;
+          limpiarError(campo, input);
+          if (estado) { estado.textContent = ""; estado.className = "status"; }
+        });
+      });
+
+      inAutorizo.addEventListener("change", function () {
+        limpiarError("autorizo", inAutorizo);
+      });
+
+      function limpiarFormulario() {
+        inNombre.value = "";
+        inCorreo.value = "";
+        inAutorizo.checked = false;
+        chips.forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        pintarGeneros();
+        ["nombre", "correo", "autorizo"].forEach(function (c) { limpiarError(c); });
+      }
+
+      /* ---------------------------------------------------------
+         Confirmación de registro (diálogo propio, sin librerías)
+         --------------------------------------------------------- */
+      var modal = $("#modalExito");
+      var modalCerrar = $("#modalCerrar");
+      var modalDatos = $("#exitoDatos");
+      var focoPrevio = null;
+
+      function filaDato(etiqueta, valor) {
+        var fila = document.createElement("div");
+        fila.className = "modal__row";
+        var dt = document.createElement("dt");
+        dt.textContent = etiqueta;
+        var dd = document.createElement("dd");
+        dd.textContent = valor;
+        fila.appendChild(dt);
+        fila.appendChild(dd);
+        return fila;
+      }
+
+      function abrirExito(nombre, correo, generos) {
+        if (!modal) return;
+        if (modalDatos) {
+          modalDatos.textContent = "";
+          modalDatos.appendChild(filaDato("Nombre", nombre));
+          modalDatos.appendChild(filaDato("Correo", correo));
+          if (generos) modalDatos.appendChild(filaDato("Géneros", generos));
+        }
+        focoPrevio = document.activeElement;
+        modal.hidden = false;
+        document.body.style.overflow = "hidden";
+        if (modalCerrar) modalCerrar.focus();
+      }
+
+      function cerrarExito() {
+        if (!modal || modal.hidden) return;
+        modal.hidden = true;
+        document.body.style.overflow = "";
+        if (focoPrevio && typeof focoPrevio.focus === "function") {
+          focoPrevio.focus();
+        }
+      }
+
+      if (modal) {
+        if (modalCerrar) modalCerrar.addEventListener("click", cerrarExito);
+
+        modal.addEventListener("click", function (e) {
+          if (e.target.closest("[data-modal-close]")) cerrarExito();
+        });
+
+        document.addEventListener("keydown", function (e) {
+          if (modal.hidden) return;
+
+          if (e.key === "Escape") {
+            e.preventDefault();
+            cerrarExito();
+            return;
+          }
+
+          if (e.key === "Tab") {
+            var focos = modal.querySelectorAll("button, [href], input, [tabindex]:not([tabindex='-1'])");
+            if (!focos.length) return;
+            var primero = focos[0];
+            var ultimo = focos[focos.length - 1];
+            if (e.shiftKey && document.activeElement === primero) {
+              e.preventDefault();
+              ultimo.focus();
+            } else if (!e.shiftKey && document.activeElement === ultimo) {
+              e.preventDefault();
+              primero.focus();
+            }
+          }
+        });
+      }
+
+      /* Registro académico: los datos se usan solo para confirmar en pantalla.
+         No se envían a ningún servidor ni se almacenan. */
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (estado) { estado.textContent = ""; estado.className = "status"; }
+        if (!validar()) return;
+
+        var nombre = inNombre.value.trim();
+        var correo = inCorreo.value.trim();
+        var generos = generosElegidos().join(", ");
+
+        /* Si algún día se conecta la hoja de cálculo, se envía aquí sin bloquear
+           ni cambiar la confirmación. Con la URL sin configurar no hace nada. */
+        enviar("registro", { nombre: nombre, correo: correo, generos: generos });
+
+        if (estado) {
+          estado.className = "status is-ok";
+          estado.textContent = "¡Listo! Te contactaremos pronto";
+        }
+
+        abrirExito(nombre, correo, generos);
+
+        limpiarFormulario();
+      });
+
+      /* ---------------------------------------------------------
+         Compartir
+         --------------------------------------------------------- */
+      var btnWhatsapp = $("#btnWhatsapp");
+      var btnCopiar = $("#btnCopiar");
+      var txtCopiar = $("#txtCopiar");
+      var estadoCompartir = $("#estadoCompartir");
+
+      if (btnWhatsapp) {
+        btnWhatsapp.addEventListener("click", function () {
+          var texto = "Estoy mirando PixelClub: juegos en la nube por $25.000 al mes, sin consola. " + window.location.href;
+          window.open("https://wa.me/?text=" + encodeURIComponent(texto), "_blank", "noopener,noreferrer");
+        });
+      }
+
+      if (btnCopiar) {
+        btnCopiar.addEventListener("click", function () {
+          var enlace = window.location.href;
+
+          function listo() {
+            if (txtCopiar) txtCopiar.textContent = "Enlace copiado";
+            if (estadoCompartir) {
+              estadoCompartir.className = "status is-ok";
+              estadoCompartir.textContent = "Enlace copiado al portapapeles.";
+            }
+            window.setTimeout(function () {
+              if (txtCopiar) txtCopiar.textContent = "Copiar enlace";
+            }, 2500);
+          }
+
+          function respaldo() {
+            var aux = document.createElement("textarea");
+            aux.value = enlace;
+            aux.setAttribute("readonly", "");
+            aux.style.position = "absolute";
+            aux.style.left = "-9999px";
+            document.body.appendChild(aux);
+            aux.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+            document.body.removeChild(aux);
+            if (ok) {
+              listo();
+            } else if (estadoCompartir) {
+              estadoCompartir.className = "status is-error";
+              estadoCompartir.textContent = "No pudimos copiar el enlace. Cópialo desde la barra del navegador.";
+            }
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(enlace).then(listo, respaldo);
+          } else {
+            respaldo();
+          }
+        });
+      }
+
+      /* ---------------------------------------------------------
+         Encuesta (cuenta el clic y abre el formulario)
+         --------------------------------------------------------- */
+      var btnEncuesta = $("#btnEncuesta");
+      var estadoEncuesta = $("#estadoEncuesta");
+
+      if (btnEncuesta) {
+        btnEncuesta.addEventListener("click", function () {
+          enviar("clic_encuesta", null);
+
+          if (!urlConfigurada(URL_FORMULARIO)) {
+            if (estadoEncuesta) {
+              estadoEncuesta.className = "status is-error";
+              estadoEncuesta.textContent = "La encuesta todavía no está publicada: falta configurar la URL del formulario.";
+            }
+            return;
+          }
+          window.open(URL_FORMULARIO, "_blank", "noopener,noreferrer");
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

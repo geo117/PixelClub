@@ -1,0 +1,13 @@
+﻿Guarda aquí las imágenes de la landing. Los nombres y tamaños son fijos:
+
+  img/hero.jpg        1200 x 900   (hero)
+  img/galeria-1.jpg    800 x 600   (jugando en el celular)
+  img/galeria-2.jpg    800 x 600   (jugando en el computador)
+  img/galeria-3.jpg    800 x 600   (jugando con amigos en el televisor)
+
+Mientras un archivo falte, la página muestra un marcador con degradado y el
+nombre del archivo. Cuando agregues la imagen, se reemplaza sola: no hay que
+tocar index.html.
+
+Usa imágenes propias o con licencia. Nada de logos, capturas ni nombres de
+juegos reales.
